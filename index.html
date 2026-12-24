@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>AURELIA — Luxury Yacht Charter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#04121e; --ink2:#071c2c; --ink3:#0a2739;
+  --gold:#c9a45c; --gold2:#e6c98a; --ivory:#f4efe4; --muted:#a9bcc7;
+  --line:rgba(201,164,92,.32); --glass:rgba(6,24,38,.62);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{width:min(1280px,calc(100% - 40px));margin-inline:auto}
+.eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:.68rem;color:var(--gold2);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02}
+h2{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+h2 em{font-style:italic;color:var(--gold2)}
+.lead{color:var(--muted);max-width:560px;font-size:1.05rem}
+section{padding:110px 0;position:relative}
+.reveal.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(4,18,30,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.logo{font-family:var(--serif);font-size:1.55rem;letter-spacing:.34em;font-weight:600}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:var(--sans);font-size:.52rem;letter-spacing:.52em;color:var(--muted);font-weight:400;margin-top:-4px}
+.nav-links{display:flex;gap:34px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase}
+.nav-links a{padding:12px 2px;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:6px;height:1px;width:0;background:var(--gold);transition:width .35s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border:1px solid var(--gold);color:var(--ink);background:linear-gradient(120deg,var(--gold2),var(--gold));letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:600;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,164,92,.28)}
+.btn.ghost{background:transparent;color:var(--ivory)}
+.btn.ghost:hover{background:rgba(201,164,92,.14);box-shadow:none}
+.nav-cta{padding:11px 22px}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ivory);width:46px;height:46px;font-size:1.1rem}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding:0}
+.hero-bg{position:absolute;inset:-6% 0;background:url(assets/img1.jpg) center/cover;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,30,.55),rgba(4,18,30,.08) 38%,rgba(4,18,30,.55) 72%,var(--ink) 100%),linear-gradient(90deg,rgba(4,18,30,.72),transparent 58%)}
+.hero-in{position:relative;z-index:2;width:min(1280px,calc(100% - 40px));margin-inline:auto;padding:150px 0 0}
+.hero h1{font-size:clamp(3.4rem,10vw,8.2rem);letter-spacing:.01em;margin:18px 0 8px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{max-width:520px;color:#d8e2e8;font-size:1.12rem}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:34px 0 54px}
+.coords{position:absolute;right:34px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;z-index:3;letter-spacing:.5em;font-size:.62rem;color:rgba(244,239,228,.75);white-space:nowrap;text-transform:uppercase}
+.hero-stats{position:relative;z-index:2;width:100%;border-top:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px)}
+.hero-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:24px 22px;border-left:1px solid rgba(201,164,92,.18)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--serif);font-size:2.1rem;font-weight:500;color:var(--gold2);display:block;line-height:1}
+.stat span{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue{position:absolute;left:50%;bottom:118px;z-index:3;width:1px;height:56px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;background:var(--ink2)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 34s linear infinite;font-family:var(--serif);font-size:1.5rem;font-style:italic;color:rgba(244,239,228,.82);white-space:nowrap}
+.marquee-track i{color:var(--gold);font-style:normal;font-size:.8rem;align-self:center}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* FLEET */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap;margin-bottom:52px}
+.fleet-tabs{display:flex;gap:0;border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap;margin-bottom:0}
+.fleet-tabs button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--muted);padding:14px 26px;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.3s}
+.fleet-tabs button:last-child{border-right:0}
+.fleet-tabs button.active{background:var(--gold);color:var(--ink);font-weight:600}
+.fleet-stage{display:grid;grid-template-columns:1.55fr 1fr;border:1px solid var(--line);background:var(--ink2)}
+.fleet-media{position:relative;overflow:hidden;min-height:520px}
+.fleet-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.4s ease}
+.fleet-media img.active{opacity:1;transform:scale(1)}
+.fleet-media::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(4,18,30,.82))}
+.fleet-tag{position:absolute;left:28px;bottom:24px;z-index:2;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--gold2)}
+.fleet-info{padding:44px 42px;display:flex;flex-direction:column}
+.fleet-info h3{font-size:2.7rem;margin:10px 0 12px}
+.fleet-info p{color:var(--muted)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;margin:30px 0;border-top:1px solid var(--line)}
+.spec{padding:16px 0;border-bottom:1px solid rgba(201,164,92,.16)}
+.spec span{display:block;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.spec b{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--ivory)}
+.fleet-price{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.fleet-price small{display:block;letter-spacing:.26em;text-transform:uppercase;font-size:.62rem;color:var(--muted)}
+.fleet-price b{font-family:var(--serif);font-size:2.2rem;color:var(--gold2);font-weight:500;line-height:1.1}
+.fade-swap{transition:opacity .35s,transform .35s}
+.fade-swap.out{opacity:0;transform:translateY(10px)}
+
+/* ON BOARD */
+.onboard{background:linear-gradient(180deg,var(--ink),var(--ink2) 30%,var(--ink))}
+.board-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:56px}
+.board-card{position:relative;overflow:hidden}
+.board-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.board-card:hover img{transform:scale(1.06)}
+.board-card figcaption{position:absolute;inset:auto 0 0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(4,18,30,.88))}
+.board-card figcaption b{font-family:var(--serif);font-size:1.7rem;font-weight:500;display:block}
+.board-card figcaption span{color:var(--muted);font-size:.92rem}
+.board-card .num{position:absolute;top:18px;left:22px;z-index:2;font-family:var(--serif);font-style:italic;color:var(--gold2);font-size:1.2rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.bc1{grid-column:1/8;height:520px}.bc2{grid-column:8/13;height:520px;margin-top:64px}
+.bc3{grid-column:2/12;height:460px;margin-top:-20px}
+
+/* DESTINATIONS */
+.dest-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.dest-list{border-top:1px solid var(--line)}
+.dest-item{width:100%;background:none;border:0;border-bottom:1px solid rgba(201,164,92,.18);color:var(--ivory);display:flex;align-items:baseline;gap:20px;padding:24px 8px;text-align:left;transition:padding .35s,background .35s}
+.dest-item .no{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.05rem}
+.dest-item .name{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);flex:1}
+.dest-item .sea{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.dest-item:hover,.dest-item.active{padding-left:22px;background:linear-gradient(90deg,rgba(201,164,92,.12),transparent)}
+.dest-item.active .name{color:var(--gold2)}
+.dest-view{position:relative;height:560px;overflow:hidden}
+.dest-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .8s,transform 1.4s}
+.dest-view img.active{opacity:1;transform:scale(1)}
+.dest-caption{position:absolute;left:0;right:0;bottom:0;padding:70px 30px 26px;background:linear-gradient(transparent,rgba(4,18,30,.9));z-index:2}
+.dest-caption p{color:#d8e2e8;max-width:520px}
+.dest-caption .route{color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;margin-top:10px}
+
+/* DAY TIMELINE */
+.day{background:var(--ink2);border-block:1px solid var(--line)}
+.day-track{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.day-step{padding:34px 28px 10px 0;position:relative}
+.day-step::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,164,92,.16)}
+.day-step time{font-family:var(--serif);font-style:italic;color:var(--gold2);font-size:1.25rem}
+.day-step h3{font-size:1.65rem;margin:8px 0 8px}
+.day-step p{color:var(--muted);font-size:.95rem;padding-right:18px}
+
+/* CALCULATOR + ENQUIRY */
+.charter-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;margin-top:52px;align-items:start}
+.panel{border:1px solid var(--line);background:var(--ink2);padding:40px}
+.panel h3{font-size:2rem;margin-bottom:8px}
+.panel .sub{color:var(--muted);font-size:.95rem;margin-bottom:28px}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.field label output{color:var(--gold2);letter-spacing:.05em;font-size:.85rem}
+select,input[type=text],input[type=email],input[type=date]{width:100%;background:var(--ink);border:1px solid rgba(201,164,92,.35);color:var(--ivory);padding:14px 16px;font-family:inherit;font-size:1rem;min-height:50px;border-radius:0}
+select:focus,input:focus{outline:1px solid var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.extra{border:1px solid rgba(201,164,92,.3);background:transparent;color:var(--muted);padding:14px;text-align:left;font-size:.9rem;transition:.3s}
+.extra b{display:block;color:var(--ivory);font-weight:500}
+.extra.on{border-color:var(--gold);background:rgba(201,164,92,.14);color:var(--gold2)}
+.estimate{margin-top:28px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.estimate small{letter-spacing:.26em;text-transform:uppercase;font-size:.62rem;color:var(--muted);display:block}
+.estimate b{font-family:var(--serif);font-size:2.6rem;color:var(--gold2);font-weight:500;line-height:1}
+.estimate p{color:var(--muted);font-size:.85rem;max-width:230px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.summary{display:none;margin-top:22px;border:1px dashed var(--gold);padding:20px;background:rgba(201,164,92,.07);white-space:pre-line;font-size:.95rem;color:#e8e0cd}
+.summary.show{display:block}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+
+/* QUOTE + FOOTER */
+.quote{padding:130px 0;text-align:center;background:radial-gradient(60% 90% at 50% 0%,rgba(201,164,92,.14),transparent),var(--ink)}
+.quote blockquote{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3.4rem);font-style:italic;line-height:1.25;max-width:900px;margin:22px auto}
+.quote cite{letter-spacing:.3em;text-transform:uppercase;font-size:.68rem;color:var(--gold2);font-style:normal}
+footer{border-top:1px solid var(--line);background:#030d16;padding:64px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot p{color:var(--muted);max-width:340px;font-size:.95rem;margin-top:14px}
+.foot h4{letter-spacing:.3em;text-transform:uppercase;font-size:.68rem;color:var(--gold2);margin-bottom:16px;font-weight:500}
+.foot a{display:block;padding:7px 0;color:var(--muted)}
+.foot a:hover{color:var(--ivory)}
+.foot-base{margin-top:48px;padding-top:22px;border-top:1px solid rgba(201,164,92,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+
+@media(max-width:960px){
+  section{padding:78px 0}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(4,18,30,.97);border-bottom:1px solid var(--line);padding:10px 20px 20px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:15px 4px;border-bottom:1px solid rgba(201,164,92,.14)}
+  .burger{display:block}
+  .nav-cta{display:none}
+  .coords{display:none}
+  .hero-stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{padding:18px 14px}.stat:nth-child(odd){border-left:0;padding-left:0}
+  .scroll-cue{display:none}
+  .fleet-stage,.dest-grid,.charter-grid{grid-template-columns:1fr}
+  .fleet-media{min-height:340px}
+  .fleet-info{padding:32px 24px}
+  .bc1,.bc2,.bc3{grid-column:1/13;height:380px;margin-top:0}
+  .dest-view{height:420px}
+  .day-track{grid-template-columns:1fr 1fr;gap:34px 10px}
+  .panel{padding:30px 22px}
+  .form-row,.extras{grid-template-columns:1fr}
+  .dest-item .sea{display:none}
+  .eyebrow{letter-spacing:.28em;line-height:1.9}
+  .hero h1{font-size:clamp(3.2rem,17vw,4.6rem)}
+  .hero-in{padding-top:130px}
+  .hero-ctas{margin-bottom:38px}
+  .stat span{letter-spacing:.16em}
+  .fleet-tabs{width:100%}
+  .fleet-tabs button{flex:1;padding:14px 6px;letter-spacing:.1em;font-size:.66rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">AURELIA<span>.</span><small>Yacht Charter</small></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#fleet">Fleet</a><a href="#onboard">On Board</a><a href="#destinations">Destinations</a><a href="#charter">Charter</a>
+    </div>
+    <a class="btn nav-cta" href="#enquire">Enquire</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="coords">43°44′ N — 7°25′ E · Port Hercule, Monaco</div>
+  <div class="hero-in">
+    <p class="eyebrow">Private Yacht Charter · Est. 2009</p>
+    <h1>Own the<br><em>horizon.</em></h1>
+    <p>Three yachts. One crew that knows your name before you board. A coastline that unfolds exactly the way you imagined it — and then a little further.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#fleet">Explore the Fleet</a>
+      <a class="btn ghost" href="#charter">Plan a Charter</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="stat"><b data-count="88">0</b><span>Metres, flagship</span></div>
+      <div class="stat"><b data-count="27">0</b><span>Crew, at your call</span></div>
+      <div class="stat"><b data-count="14">0</b><span>Seas &amp; coastlines</span></div>
+      <div class="stat"><b data-count="16">0</b><span>Seasons at sea</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">The Fleet</p>
+        <h2>Three yachts.<br><em>Three temperaments.</em></h2>
+      </div>
+      <p class="lead">Choose by mood, not by metres. A floating palace for the grand occasion, a sailing thoroughbred for the purist, a Riviera classic for long golden evenings.</p>
+    </div>
+
+    <div class="fleet-tabs reveal" role="tablist" aria-label="Choose a yacht">
+      <button class="active" data-yacht="0" role="tab" aria-selected="true">Aurelia One</button>
+      <button data-yacht="1" role="tab" aria-selected="false">Serena</button>
+      <button data-yacht="2" role="tab" aria-selected="false">Lady Marina</button>
+    </div>
+
+    <div class="fleet-stage reveal">
+      <div class="fleet-media">
+        <img class="active" src="assets/img1.jpg" alt="Aurelia One superyacht cruising at sunset with a pool on deck">
+        <img src="assets/img2.jpg" alt="Serena sailing yacht anchored over turquoise water, seen from above">
+        <img src="assets/img3.jpg" alt="Lady Marina moored among superyachts in Monaco harbour">
+        <div class="fleet-tag" id="fleetTag">“A palace that happens to move.”</div>
+      </div>
+      <div class="fleet-info fade-swap" id="fleetInfo">
+        <p class="eyebrow" id="fType">Motor Yacht · 2021</p>
+        <h3 id="fName">Aurelia One</h3>
+        <p id="fDesc">Five decks, a glass-bottomed pool, a cinema under the stars and a beach club that opens onto the sea. Built for celebrations that deserve a horizon.</p>
+        <div class="spec-grid">
+          <div class="spec"><span>Length</span><b id="fLen">88 m</b></div>
+          <div class="spec"><span>Guests</span><b id="fGuests">12</b></div>
+          <div class="spec"><span>Crew</span><b id="fCrew">27</b></div>
+          <div class="spec"><span>Cruising</span><b id="fSpeed">16 kn</b></div>
+        </div>
+        <div class="fleet-price">
+          <div><small>Charter from</small><b id="fPrice">€850,000</b><small>per week, plus expenses</small></div>
+          <a class="btn" href="#enquire" id="fCta">Charter her</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="onboard" id="onboard">
+  <div class="wrap">
+    <p class="eyebrow reveal">On Board</p>
+    <h2 class="reveal">Days measured in<br><em>light, not hours.</em></h2>
+    <div class="board-grid">
+      <figure class="board-card bc1 reveal">
+        <span class="num">No. 01</span>
+        <img src="assets/img4.jpg" alt="Main saloon with cream sofas and panoramic sea views">
+        <figcaption><b>The Saloon</b><span>Floor-to-ceiling glass, a private chef, and nowhere you need to be.</span></figcaption>
+      </figure>
+      <figure class="board-card bc2 reveal">
+        <span class="num">No. 02</span>
+        <img src="assets/img5.jpg" alt="Master cabin with a king bed facing the ocean">
+        <figcaption><b>The Master Suite</b><span>Wake to open water. Coffee arrives before you ask.</span></figcaption>
+      </figure>
+      <figure class="board-card bc3 reveal">
+        <span class="num">No. 03</span>
+        <img src="assets/img6.jpg" alt="Evening pool deck glowing at dusk beside the open sea">
+        <figcaption><b>The Pool Deck at Dusk</b><span>The hour the whole yacht was designed around.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Destinations</p>
+        <h2>Where shall<br><em>we point the bow?</em></h2>
+      </div>
+      <p class="lead">Tap a coastline. Every itinerary is drawn around you — anchorages, tables ashore and swimming stops included.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-list reveal" id="destList"></div>
+      <div class="dest-view reveal">
+        <img class="active" src="assets/img3.jpg" alt="Superyachts in Monaco harbour under a clear sky">
+        <img src="assets/img2.jpg" alt="Sailing yacht over turquoise Caribbean water">
+        <img src="assets/img1.jpg" alt="Superyacht at golden sunset on open water">
+        <img src="assets/img6.jpg" alt="Pool deck at blue-hour dusk">
+        <div class="dest-caption fade-swap" id="destCaption">
+          <p id="dText">Arrive where the harbour itself is the spectacle. Casino square by tender, the Grand Prix circuit by breakfast, and a berth that turns heads.</p>
+          <p class="route" id="dRoute">Monaco → Èze → Saint-Jean-Cap-Ferrat · 4 days</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day">
+  <div class="wrap">
+    <p class="eyebrow reveal">A Day Aboard</p>
+    <h2 class="reveal">From first light<br><em>to last light.</em></h2>
+    <div class="day-track">
+      <div class="day-step reveal"><time>07:10</time><h3>First swim</h3><p>The sea is glass. The crew lowers the swim platform and the espresso is already waiting when you surface.</p></div>
+      <div class="day-step reveal"><time>11:30</time><h3>Underway</h3><p>Champagne on the bow as the coastline slides past. Jet skis, seabobs and a tender to the beach club ashore.</p></div>
+      <div class="day-step reveal"><time>19:45</time><h3>Golden hour</h3><p>The pool deck glows, the chef plates the catch of the day, and the sky does the rest of the decorating.</p></div>
+      <div class="day-step reveal"><time>23:00</time><h3>Under the stars</h3><p>Cinema on the sun deck, a nightcap from the cellar, and an anchorage so quiet you can hear the water think.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="charter">
+  <div class="wrap">
+    <p class="eyebrow reveal">Charter</p>
+    <h2 class="reveal">Sketch your voyage,<br><em>see the number.</em></h2>
+    <div class="charter-grid">
+      <div class="panel reveal">
+        <h3>Charter estimator</h3>
+        <p class="sub">A guide figure in seconds. Your broker confirms the final quote with fuel, berths and provisioning.</p>
+        <div class="field">
+          <label for="calcYacht">Yacht</label>
+          <select id="calcYacht">
+            <option value="850000">Aurelia One — 88 m motor yacht</option>
+            <option value="290000">Serena — 52 m sailing yacht</option>
+            <option value="460000">Lady Marina — 64 m classic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calcDays">Days aboard <output id="daysOut">7 days</output></label>
+          <input type="range" id="calcDays" min="1" max="21" value="7">
+        </div>
+        <div class="field">
+          <label for="calcGuests">Guests <output id="guestsOut">8 guests</output></label>
+          <input type="range" id="calcGuests" min="2" max="12" value="8">
+        </div>
+        <div class="field">
+          <label>Enhancements</label>
+          <div class="extras" id="extras">
+            <button type="button" class="extra" data-cost="18000"><b>Private chef's table</b>+ €18,000 / week</button>
+            <button type="button" class="extra" data-cost="24000"><b>Helicopter transfers</b>+ €24,000 / week</button>
+            <button type="button" class="extra" data-cost="12000"><b>Water-toy garage</b>+ €12,000 / week</button>
+            <button type="button" class="extra" data-cost="9000"><b>Spa &amp; masseuse</b>+ €9,000 / week</button>
+          </div>
+        </div>
+        <div class="estimate">
+          <div><small>Estimated charter</small><b id="estimate">€850,000</b></div>
+          <p id="estimateNote">7 days aboard Aurelia One for 8 guests, before expenses.</p>
+        </div>
+      </div>
+
+      <div class="panel reveal" id="enquire">
+        <h3>Enquire</h3>
+        <p class="sub">Tell us the shape of the trip. We reply within one working day with availability and a tailored itinerary.</p>
+        <form id="enquiryForm">
+          <div class="form-row">
+            <div class="field"><label for="qName">Your name</label><input id="qName" type="text" placeholder="Full name" required></div>
+            <div class="field"><label for="qEmail">Email</label><input id="qEmail" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="qDest">Destination</label>
+              <select id="qDest"><option>French Riviera &amp; Monaco</option><option>Caribbean</option><option>Greek Isles</option><option>Amalfi &amp; Capri</option><option>Somewhere else entirely</option></select>
+            </div>
+            <div class="field"><label for="qDate">Embarkation</label><input id="qDate" type="date" required></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Prepare my enquiry</button>
+            <button class="btn ghost" type="button" id="copyBtn" hidden>Copy enquiry</button>
+          </div>
+          <div class="summary" id="summary" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap reveal">
+    <p class="eyebrow">From the Guest Book</p>
+    <blockquote>“We boarded as a family celebrating an anniversary. We disembarked already planning the next one — the crew had quietly become part of it.”</blockquote>
+    <cite>Charter guest · Aurelia One, August</cite>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top">AURELIA<span>.</span><small>Yacht Charter</small></a>
+        <p>Private yacht charter from Monaco, Palma and Antigua. Brokerage, management and crewed charter since 2009.</p>
+      </div>
+      <div><h4>Explore</h4><a href="#fleet">The Fleet</a><a href="#onboard">On Board</a><a href="#destinations">Destinations</a><a href="#charter">Charter</a></div>
+      <div><h4>Offices</h4><a href="#enquire">Port Hercule, Monaco</a><a href="#enquire">Palma de Mallorca</a><a href="#enquire">English Harbour, Antigua</a></div>
+      <div><h4>Contact</h4><a href="mailto:charter@aurelia-yachts.example">charter@aurelia-yachts.example</a><a href="#enquire">Request a call back</a></div>
+    </div>
+    <div class="foot-base"><span>© 2026 Aurelia Yacht Charter</span><span>43°44′ N · 7°25′ E</span></div>
+  </div>
+</footer>
+
+<script>
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);
+  var bg=document.getElementById('heroBg');
+  if(scrollY<innerHeight) bg.style.translate='0 '+(scrollY*0.22)+'px';
+},{passive:true});
+
+var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',function(){
+  var open=links.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open);burger.textContent=open?'✕':'☰';
+});
+links.addEventListener('click',function(){links.classList.remove('open');burger.textContent='☰';});
+
+/* marquee */
+var places=['Monaco','Saint-Tropez','Capri','Mykonos','St. Barths','Portofino','Ibiza','Santorini','Antigua','Amalfi'];
+var seq=places.map(function(p){return '<span>'+p+'</span><i>✦</i>';}).join('');
+document.getElementById('marquee').innerHTML=seq+seq;
+
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(count);
+  if(e.target.hasAttribute('data-count'))count(e.target);
+});},{threshold:.16});
+document.querySelectorAll('.reveal,.hero-stats').forEach(function(el){io.observe(el);});
+function count(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  var target=+el.dataset.count,t0=performance.now();
+  (function tick(t){var p=Math.min((t-t0)/1400,1);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(tick);})(t0);
+}
+
+/* fleet */
+var yachts=[
+ {type:'Motor Yacht · 2021',name:'Aurelia One',tag:'“A palace that happens to move.”',
+  desc:'Five decks, a glass-bottomed pool, a cinema under the stars and a beach club that opens onto the sea. Built for celebrations that deserve a horizon.',
+  len:'88 m',guests:'12',crew:'27',speed:'16 kn',price:'€850,000'},
+ {type:'Sailing Yacht · 2019',name:'Serena',tag:'“Silence, at twelve knots.”',
+  desc:'A carbon-rigged thoroughbred for those who still believe the journey is the point. Teak decks, a shaded cockpit and anchorages the big yachts cannot reach.',
+  len:'52 m',guests:'10',crew:'9',speed:'12 kn',price:'€290,000'},
+ {type:'Classic Motor Yacht · 2008, refit 2024',name:'Lady Marina',tag:'“Old soul, new heartbeat.”',
+  desc:'Riviera elegance with a thoroughly modern refit — mahogany, brass and a sun deck made for long lunches that drift into dinner.',
+  len:'64 m',guests:'12',crew:'16',speed:'14 kn',price:'€460,000'}
+];
+var tabs=document.querySelectorAll('.fleet-tabs button'),
+    fleetImgs=document.querySelectorAll('.fleet-media img'),
+    info=document.getElementById('fleetInfo');
+tabs.forEach(function(tab){tab.addEventListener('click',function(){
+  var i=+tab.dataset.yacht,y=yachts[i];
+  tabs.forEach(function(t){t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',t===tab);});
+  fleetImgs.forEach(function(img,j){img.classList.toggle('active',j===i);});
+  info.classList.add('out');
+  setTimeout(function(){
+    document.getElementById('fType').textContent=y.type;
+    document.getElementById('fName').textContent=y.name;
+    document.getElementById('fDesc').textContent=y.desc;
+    document.getElementById('fLen').textContent=y.len;
+    document.getElementById('fGuests').textContent=y.guests;
+    document.getElementById('fCrew').textContent=y.crew;
+    document.getElementById('fSpeed').textContent=y.speed;
+    document.getElementById('fPrice').textContent=y.price;
+    document.getElementById('fleetTag').textContent=y.tag;
+    document.getElementById('calcYacht').selectedIndex=i;calc();
+    info.classList.remove('out');
+  },320);
+});});
+
+/* destinations */
+var dests=[
+ {name:'French Riviera',sea:'Mediterranean',text:'Arrive where the harbour itself is the spectacle. Casino square by tender, the Grand Prix circuit by breakfast, and a berth that turns heads.',route:'Monaco → Èze → Saint-Jean-Cap-Ferrat · 4 days'},
+ {name:'The Caribbean',sea:'Atlantic',text:'Turquoise shallows, trade winds and beach bars reachable only by tender. Winter, the way it was meant to be spent.',route:'Antigua → St. Barths → Anguilla · 7 days'},
+ {name:'Greek Isles',sea:'Aegean',text:'White villages, empty coves and tavernas where the owner still grills the catch himself. The Aegean at its most generous.',route:'Mykonos → Paros → Santorini · 6 days'},
+ {name:'Amalfi & Capri',sea:'Tyrrhenian',text:'Lemon groves above, blue grottos below. Dinner ashore in Positano, then back aboard for the quietest anchorage on the coast.',route:'Naples → Capri → Positano · 5 days'}
+];
+var destList=document.getElementById('destList'),
+    destImgs=document.querySelectorAll('.dest-view img'),
+    destCap=document.getElementById('destCaption');
+dests.forEach(function(d,i){
+  var b=document.createElement('button');
+  b.className='dest-item'+(i===0?' active':'');
+  b.innerHTML='<span class="no">0'+(i+1)+'</span><span class="name">'+d.name+'</span><span class="sea">'+d.sea+'</span>';
+  b.addEventListener('click',function(){
+    destList.querySelectorAll('.dest-item').forEach(function(x){x.classList.toggle('active',x===b);});
+    destImgs.forEach(function(img,j){img.classList.toggle('active',j===i);});
+    destCap.classList.add('out');
+    setTimeout(function(){
+      document.getElementById('dText').textContent=d.text;
+      document.getElementById('dRoute').textContent=d.route;
+      destCap.classList.remove('out');
+    },300);
+  });
+  destList.appendChild(b);
+});
+
+/* calculator */
+var calcYacht=document.getElementById('calcYacht'),
+    calcDays=document.getElementById('calcDays'),
+    calcGuests=document.getElementById('calcGuests'),
+    extras=document.querySelectorAll('.extra');
+function fmt(n){return '€'+(Math.round(n/1000)*1000).toLocaleString('en-US');}
+function calc(){
+  var weekly=+calcYacht.value,days=+calcDays.value,guests=+calcGuests.value;
+  var extraWeekly=0;
+  extras.forEach(function(x){if(x.classList.contains('on'))extraWeekly+=+x.dataset.cost;});
+  var total=(weekly+extraWeekly)*days/7 + Math.max(0,guests-8)*3500*days/7;
+  document.getElementById('daysOut').textContent=days+(days===1?' day':' days');
+  document.getElementById('guestsOut').textContent=guests+' guests';
+  document.getElementById('estimate').textContent=fmt(total);
+  document.getElementById('estimateNote').textContent=
+    days+(days===1?' day':' days')+' aboard '+yachts[calcYacht.selectedIndex].name+
+    ' for '+guests+' guests, before expenses.';
+}
+[calcYacht,calcDays,calcGuests].forEach(function(el){el.addEventListener('input',calc);});
+extras.forEach(function(x){x.addEventListener('click',function(){x.classList.toggle('on');calc();});});
+calc();
+
+/* enquiry */
+var form=document.getElementById('enquiryForm'),summary=document.getElementById('summary'),
+    copyBtn=document.getElementById('copyBtn'),enquiryText='';
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('qName').value.trim(),
+      email=document.getElementById('qEmail').value.trim(),
+      dest=document.getElementById('qDest').value,
+      date=document.getElementById('qDate').value;
+  enquiryText='AURELIA YACHT CHARTER — ENQUIRY\n'+
+    'Name: '+name+'\nEmail: '+email+'\nDestination: '+dest+
+    '\nEmbarkation: '+date+'\nYacht of interest: '+yachts[calcYacht.selectedIndex].name+
+    '\nEstimated charter: '+document.getElementById('estimate').textContent+
+    ' ('+document.getElementById('estimateNote').textContent+')';
+  summary.textContent=enquiryText+'\n\nCopy this enquiry and send it to charter@aurelia-yachts.example — or tap below.';
+  summary.classList.add('show');copyBtn.hidden=false;
+  summary.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+copyBtn.addEventListener('click',function(){
+  function done(){copyBtn.textContent='Copied ✓';setTimeout(function(){copyBtn.textContent='Copy enquiry';},2200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(enquiryText).then(done).catch(done);
+  }else{
+    var ta=document.createElement('textarea');ta.value=enquiryText;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();done();
+  }
+});
+</script>
+</body>
+</html>

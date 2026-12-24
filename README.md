@@ -1,2 +1,5 @@
-# codeaibc-moiz12-aurelia-yacht-charter
-AURELIA Yacht Charter by Moiz Ur Rehman
+# AURELIA Yacht Charter
+
+Built by **Moiz Ur Rehman** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/moiz12/aurelia-yacht-charter/
